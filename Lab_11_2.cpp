@@ -16,13 +16,15 @@
 using namespace std;
 
 int  CountWordsStartingWith(ifstream& fin, const char letter);
+string AddTxtExtension(const string& fname);
 void WaitForEnter();
 
 int main()
 {
     string fname;
-    cout << "Enter text file name: ";
+    cout << "Enter text file name (without .txt): ";
     cin >> fname;
+    fname = AddTxtExtension(fname);          // t -> t.txt
 
     ifstream fin(fname);                     // відкриваємо файл для читання
     if (!fin)
@@ -50,6 +52,17 @@ int CountWordsStartingWith(ifstream& fin, const char letter)
         if (word[0] == letter)
             k++;
     return k;
+}
+
+// додає до імені файлу розширення ".txt", якщо розширення не вказане
+// (наприклад, "t" -> "t.txt"; "t.txt" та "data.dat" залишаються без змін)
+string AddTxtExtension(const string& fname)
+{
+    size_t slash = fname.find_last_of("/\\");                 // початок імені після шляху
+    size_t dot   = fname.find_last_of('.');
+    if (dot == string::npos || (slash != string::npos && dot < slash))
+        return fname + ".txt";                                  // крапки в імені немає
+    return fname;
 }
 
 // очікування натискання Enter, щоб вікно консолі не закривалося
